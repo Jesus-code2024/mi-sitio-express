@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Marvel Heroes</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #141414;
+      color: #fff;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+    h3 {
+      color: #e50914;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+    .card {
+      background-color: #1f1f1f;
+      border-radius: 8px;
+      padding: 20px;
+    }
+    table.striped > tbody > tr:nth-child(odd) {
+      background-color: #1f1f1f;
+    }
+    table.striped > tbody > tr:nth-child(even) {
+      background-color: #222;
+    }
+    th, td {
+      color: #fff;
+    }
+    .btn-red {
+      background-color: #e50914 !important;
+    }
+    .btn-red:hover {
+      background-color: #f6121d !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h3 class="center-align">🦸‍♂️ Registro de Héroes Marvel</h3>
+
+    <!-- Formulario -->
+    <div class="card">
+      <form action="/marvel/add" method="POST">
+        <div class="input-field">
+          <input type="text" id="nombre" name="nombre" required>
+          <label for="nombre">Nombre real</label>
+        </div>
+
+        <div class="input-field">
+          <input type="text" id="alias" name="alias" required>
+          <label for="alias">Alias (superhéroe)</label>
+        </div>
+
+        <div class="input-field">
+          <input type="text" id="poder" name="poder" required>
+          <label for="poder">Poder principal</label>
+        </div>
+
+        <div class="input-field">
+          <input type="text" id="equipo" name="equipo" required>
+          <label for="equipo">Equipo (Avengers, X-Men, etc.)</label>
+        </div>
+
+
+        <div class="center">
+          <button type="submit" class="btn btn-red waves-effect waves-light">Agregar</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Tabla de personajes -->
+    <h4 class="center-align">📋 Lista de Héroes</h4>
+    <% if (personajes.length === 0) { %>
+      <p class="center">No hay héroes registrados aún.</p>
+    <% } else { %>
+      <table class="striped highlight centered">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Alias</th>
+            <th>Poder</th>
+            <th>Equipo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% personajes.forEach(p => { %>
+            <tr>
+              <td><%= p.nombre %></td>
+              <td><%= p.alias %></td>
+              <td><%= p.poder %></td>
+              <td><%= p.equipo %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>

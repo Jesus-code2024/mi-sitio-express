@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Mensajes</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #141414;
+      color: #ffffff;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+    h3 {
+      font-weight: 600;
+      margin-top: 40px;
+      margin-bottom: 30px;
+    }
+    .card {
+      background-color: #1f1f1f;
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .btn-red {
+      background-color: #e50914 !important;
+    }
+    .btn-red:hover {
+      background-color: #f6121d !important;
+    }
+    .btn-grey {
+      background-color: #333 !important;
+    }
+    .collection {
+      border: none;
+    }
+    .collection-item {
+      background-color: #1f1f1f;
+      border-bottom: 1px solid #333;
+      color: black;
+    }
+    .collection-item strong {
+      color: #e50914;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h3 class="center-align">📩 Mensajes recibidos</h3>
+
+    <div class="center" style="margin-bottom:20px;">
+      <a href="/contact" class="btn btn-red waves-effect waves-light">Ir al formulario</a>
+    </div>
+
+    <% if (messages.length === 0) { %>
+      <div class="card center-align">
+        <p>No hay mensajes aún.</p>
+      </div>
+    <% } else { %>
+      <ul class="collection">
+        <% messages.forEach(m => { %>
+          <li class="collection-item">
+            <strong><%= m.nombre %></strong> (<%= m.email %>)<br>
+            <em><%= m.mensaje %></em>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>

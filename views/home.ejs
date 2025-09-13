@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+
+  <!-- Materialize CSS -->
+  <link rel="stylesheet" href="/materialize/css/materialize.min.css">
+
+  <!-- Tus estilos -->
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-wrapper teal">
+      <a href="/" class="brand-logo center">Mi Sitio</a>
+      <ul id="nav-mobile" class="right hide-on-med-and-down">
+        <li><a href="/about">Acerca de</a></li>
+        <li><a href="/contact">Formulario</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO -->
+  <div class="container">
+    <h3 class="center-align">Bienvenido a la página de Inicio 🚀</h3>
+    <p class="flow-text center-align">Usando Materialize con Express y EJS ✨</p>
+
+    <div class="center-align" style="margin-top: 20px;">
+      <a href="/about" class="waves-effect waves-light btn-large">
+        <i class="material-icons left">info</i> Ir a Acerca de
+      </a>
+      <a href="/contact" class="waves-effect waves-light btn-large teal lighten-1">
+        <i class="material-icons left">email</i> Ir a Formulario
+      </a>
+    </div>
+  </div>
+
+  <!-- Materialize JS -->
+  <script src="/materialize/js/materialize.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      M.AutoInit();
+    });
+  </script>
+</body>
+</html>
